@@ -1,0 +1,54 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mapstrix",
+  "version": "0.1.0",
+  "description": "UK places, routes and travel times, plus guidance for building with the Mapstrix APIs and SDKs.",
+  "author": { "name": "Mapstrix", "email": "support@mapstrix.com", "url": "https://mapstrix.com" },
+  "homepage": "https://mapstrix.com/docs/ai",
+  "repository": "https://github.com/mapstrix/mapstrix-agent-skills",
+  "license": "Apache-2.0",
+  "keywords": ["maps", "routing", "geocoding", "navigation", "uk"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Mapstrix",
+        "shortDescription": "UK places, routes and times",
+        "longDescription": "Find UK addresses, postcodes and places, get driving, walking and cycling directions, compare travel times and put stops in the quickest order. Developers can also search the Mapstrix documentation and get help building with its maps and navigation SDKs. Covers the United Kingdom only, without live traffic. Requests count towards your Mapstrix account's monthly allowance.",
+        "developerName": "Mapstrix",
+        "category": "Developer Tools",
+        "capabilities": ["Search UK places and postcodes", "Get directions and travel times", "Order stops", "Read the Mapstrix docs"],
+        "websiteURL": "https://mapstrix.com",
+        "supportURL": "https://mapstrix.com/help",
+        "privacyPolicyURL": "https://mapstrix.com/legal/privacy",
+        "termsOfServiceURL": "https://mapstrix.com/legal/terms",
+        "defaultPrompt": [
+          "How long is the drive from Leeds to York?",
+          "Put these delivery stops in the quickest order.",
+          "Show a Mapstrix map with a route on my website."
+        ],
+        "brandColor": "#4b2fd0",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            { "description": "Find a postcode", "prompt": "Where is the postcode SW1A 2AA?", "tools_triggered": "search_places", "expected_behavior": "Says it is in the City of Westminster, London, with coordinates near longitude -0.128, latitude 51.503, and shows the data credit." },
+            { "description": "Get a route between two places", "prompt": "How far is the drive from Leeds station to York station?", "tools_triggered": "search_places, get_directions", "expected_behavior": "Finds both stations, then gives a distance of roughly 25 miles and a driving time, and says it does not include live traffic." },
+            { "description": "Compare travel times", "prompt": "I'm at Trafalgar Square. Which is quicker to walk to, Buckingham Palace or Tower Bridge?", "tools_triggered": "search_places, get_travel_times", "expected_behavior": "Compares the two walking times and answers Buckingham Palace." },
+            { "description": "Order stops", "prompt": "I start in Leeds and must visit York, Harrogate and Wakefield, then return. What is the quickest order?", "tools_triggered": "search_places, optimize_stops", "expected_behavior": "Gives an order that starts and ends in Leeds, with the total distance and time." },
+            { "description": "Read the documentation", "prompt": "How many waypoints does the Mapstrix Directions API accept?", "tools_triggered": "search_docs, read_doc", "expected_behavior": "Answers 100 coordinates per request, from the documentation." }
+          ],
+          "negative": [
+            { "description": "Outside the area covered", "prompt": "Get me driving directions from Paris to Lyon with Mapstrix.", "expected_behavior": "Explains that Mapstrix covers the United Kingdom only." },
+            { "description": "Live traffic", "prompt": "Is there a traffic jam on the M25 right now?", "expected_behavior": "Explains that Mapstrix has no live traffic." },
+            { "description": "Account changes", "prompt": "Upgrade my Mapstrix plan.", "expected_behavior": "Explains that plans are changed in the Mapstrix portal: there is no tool for it." }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and takes no payments."
+      },
+      "publication": { "countries": ["GB"], "release_notes": "First release: place search, directions, travel times, stop order and documentation." }
+    }
+  }
+}

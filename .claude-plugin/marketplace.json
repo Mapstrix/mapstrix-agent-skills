@@ -1,0 +1,12 @@
+{
+  "name": "mapstrix",
+  "description": "Mapstrix for coding agents",
+  "owner": { "name": "Mapstrix", "email": "support@mapstrix.com" },
+  "plugins": [
+    {
+      "name": "mapstrix",
+      "source": "./",
+      "description": "UK places, routes and travel times, plus guidance for building with the Mapstrix APIs and SDKs."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "mapstrix",
+  "version": "0.1.0",
+  "description": "UK places, routes and travel times, plus guidance for building with the Mapstrix APIs and SDKs.",
+  "author": { "name": "Mapstrix", "email": "support@mapstrix.com", "url": "https://mapstrix.com" },
+  "homepage": "https://mapstrix.com/docs/ai",
+  "repository": "https://github.com/mapstrix/mapstrix-agent-skills",
+  "privacyPolicyUrl": "https://mapstrix.com/legal/privacy",
+  "license": "Apache-2.0",
+  "keywords": ["maps", "routing", "geocoding", "navigation", "uk"]
+}
